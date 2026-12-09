@@ -14,7 +14,7 @@ authors:
     given-names: Ali
     email: 402151051@imamreza.ac.ir
     affiliation: "Department of Computer Engineering and Information Technology, Imam Reza International University, Mashhad, Iran"
-version: 1.0.1
+version: 1.0.2
 date-released: 2026-12-10
 url: "https://github.com/amirH3bashi/laravel-job-runtime-prediction"
 doi: 10.5281/zenodo.25025711
@@ -22,6 +22,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25025711
     description: "Concept DOI, resolves to the latest version"
+  - type: doi
+    value: 10.5281/zenodo.25025908
+    description: "Version DOI for the v1.0.1 release"
   - type: doi
     value: 10.5281/zenodo.25025712
     description: "Version DOI for the v1.0.0 release"
