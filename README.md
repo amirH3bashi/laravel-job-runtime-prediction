@@ -1,8 +1,13 @@
 # Predicting Job Runtime in Laravel Queues
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25025711.svg)](https://doi.org/10.5281/zenodo.25025711)
+
 Artifact for the paper **"Predicting Job Runtime in Laravel Queues: Accuracy, Scheduling Benefits,
 and Inference Overhead"** by Amirhosein Bagheri Sheshtamad and Ali Zahedi (Imam Reza International
 University, Mashhad, Iran).
+
+Archived on Zenodo: concept DOI `10.5281/zenodo.25025711` (always the latest version); the `v1.0.0`
+release is `10.5281/zenodo.25025712`.
 
 The study asks whether a runtime predictor can change a Laravel queue's scheduling decision for the
 better, and what the prediction may cost. It measures 9,000 jobs in a controlled deployment, prices
@@ -100,9 +105,16 @@ dispatch and the measured outcomes. `runs.csv` aggregates it per batch.
 
 ## Citation
 
-See `CITATION.cff`. If you use the artifact, please cite the paper and the repository. A Zenodo
-deposit with a DOI will be created for the tagged release (`v1.0.0`) on acceptance; until then the
-repository is the citable copy.
+See `CITATION.cff`. If you use the artifact, please cite the paper and the archived release:
+
+```
+Bagheri Sheshtamad, A., & Zahedi, A. (2026). Artifact for "Predicting Job Runtime in Laravel
+Queues: Accuracy, Scheduling Benefits, and Inference Overhead" (v1.0.1). Zenodo.
+https://doi.org/10.5281/zenodo.25025711
+```
+
+The concept DOI resolves to the latest version; cite the version DOI
+(`10.5281/zenodo.25025712` for `v1.0.0`) when the exact snapshot matters.
 
 ## License
 
