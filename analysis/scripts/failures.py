@@ -12,9 +12,11 @@ import json
 import pathlib
 import re
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
-LOG = ROOT / "app" / "storage" / "logs" / "laravel.log"
-OUT = ROOT / "results" / "failures.json"
+from paths import DATA
+from paths import LARAVEL_LOG as LOG
+from paths import RESULTS
+
+OUT = RESULTS / "failures.json"
 
 
 def main() -> None:
@@ -28,7 +30,7 @@ def main() -> None:
     # total job executions, for a rate rather than a raw count
     import pandas as pd
 
-    jobs = pd.read_csv(ROOT / "data" / "jobs.csv")
+    jobs = pd.read_csv(DATA / "jobs.csv")
     executions = int(len(jobs))
 
     result = {

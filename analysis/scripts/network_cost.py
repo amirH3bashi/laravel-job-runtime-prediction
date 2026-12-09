@@ -18,8 +18,8 @@ import statistics
 import time
 import urllib.request
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
-RES = ROOT / "results"
+from paths import ROOT
+from paths import RESULTS as RES
 
 WAN_TARGETS = [
     "https://api.github.com/zen",

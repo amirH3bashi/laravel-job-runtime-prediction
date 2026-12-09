@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Run one queue benchmark batch: boot workers, dispatch a workload, drain, stop workers.
 
@@ -20,12 +20,22 @@ param(
   [int]$Jobs = 200,
   [ValidateSet('uniform', 'mixed', 'skewed')][string]$Profile = 'mixed',
   [int]$Seed = 1,
-  [string]$AppDir = 'E:\Personal\article\experiments\app',
+  [string]$AppDir = '',
+  [string]$Db = 'queuebench',
   [string]$Php = 'D:\xampp\php\php.exe',
   [string]$Mysql = 'D:\xampp\mysql\bin\mysql.exe'
 )
 
 $ErrorActionPreference = 'Stop'
+
+# Resolve the application directory for both layouts: the repository (../laravel-app) and the
+# working tree (../app). Callers may override with -AppDir.
+if (-not $AppDir) {
+  $sibling = Join-Path (Split-Path $PSScriptRoot -Parent) 'laravel-app'
+  if (-not (Test-Path $sibling)) { $sibling = Join-Path (Split-Path $PSScriptRoot -Parent) 'app' }
+  $AppDir = (Resolve-Path $sibling).Path
+}
+
 $log = Join-Path $AppDir 'storage\app\bench\batches.log'
 Push-Location $AppDir
 
@@ -36,10 +46,10 @@ function Log([string]$msg) {
 }
 
 function Queue-Depth {
-  [int](& $Mysql -u root -N -B queuebench -e "select count(*) from jobs;")
+  [int](& $Mysql -u root -N -B $Db -e "select count(*) from jobs;")
 }
 
-& $Mysql -u root queuebench -e "truncate table jobs; truncate table failed_jobs;" | Out-Null
+& $Mysql -u root $Db -e "truncate table jobs; truncate table failed_jobs;" | Out-Null
 
 $workerProcs = @()
 try {
@@ -80,13 +90,14 @@ try {
   }
 
   $elapsed = ((Get-Date) - $t0).TotalSeconds
-  $failed = [int](& $Mysql -u root -N -B queuebench -e "select count(*) from failed_jobs;")
+  $failed = [int](& $Mysql -u root -N -B $Db -e "select count(*) from failed_jobs;")
   Log ("done {0} workers={1} jobs={2} profile={3} elapsed={4:N1}s failed={5}" -f $Run, $Workers, $Jobs, $Profile, $elapsed, $failed)
 }
 finally {
   foreach ($p in $workerProcs) {
     if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue }
   }
-  & $Mysql -u root queuebench -e "truncate table jobs;" | Out-Null
+  & $Mysql -u root $Db -e "truncate table jobs;" | Out-Null
   Pop-Location
 }
+

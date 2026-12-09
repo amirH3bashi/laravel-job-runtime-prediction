@@ -11,11 +11,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
-DATA = ROOT / "data"
-RES = ROOT / "results"
-FIG = ROOT / "figures"
-FIG.mkdir(exist_ok=True)
+from paths import ROOT
+from paths import DATA
+from paths import RESULTS as RES
+from paths import FIGURES as FIG
+FIG.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
     "font.family": "serif",

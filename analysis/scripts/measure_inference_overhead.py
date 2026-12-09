@@ -19,9 +19,9 @@ import time
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
-OUT = ROOT / "results"
-OUT.mkdir(exist_ok=True)
+from paths import ROOT
+from paths import RESULTS as OUT
+OUT.mkdir(parents=True, exist_ok=True)
 
 N = 400
 PAYLOAD_BYTES = [128, 512, 2048]

@@ -2,19 +2,20 @@
 # Live scheduling comparison on a real Laravel worker.
 #
 # FIFO arm: one queue, arrival order.
-# SJF arm : three priority queues consumed in order short,medium,long, which is the closest
-#           approximation to shortest-job-first that stock Laravel supports.
+# SJF arm : three priority queues consumed in order short,medium,long, the closest approximation to
+#           shortest-job-first that stock Laravel supports.
 set -euo pipefail
 
-APP=/root/rp-bench/app
-PHP=php
-MYSQL="mysql -u root rpbench"
+HERE="$(cd "$(dirname "$0")" && pwd)"
+APP="${APP_DIR:-$HERE/../laravel-app}"
+DB="${BENCH_DB:-queuebench}"
+PHP="${PHP_BIN:-php}"
 
 cd "$APP"
 
 run_arm() {
   local arm=$1 run=$2
-  $MYSQL -e "truncate table jobs; truncate table failed_jobs;"
+  mysql -u root "$DB" -e "truncate table jobs; truncate table failed_jobs;"
 
   if [ "$arm" = "sjf" ]; then
     queues="short,medium,long"
@@ -22,8 +23,8 @@ run_arm() {
     queues="default"
   fi
 
-  $PHP artisan bench:dispatch --run="$run" --arm="$arm" --n=180 --seed=7 >/dev/null
-  $PHP artisan queue:work --queue="$queues" --stop-when-empty --tries=1 --sleep=0 >/dev/null 2>&1
+  "$PHP" artisan bench:dispatch --run="$run" --arm="$arm" --n=180 --seed=7 >/dev/null
+  "$PHP" artisan queue:work --queue="$queues" --stop-when-empty --tries=1 --sleep=0 >/dev/null 2>&1
   echo "done $run"
 }
 

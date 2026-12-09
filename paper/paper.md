@@ -199,10 +199,13 @@ A result was included if its title or abstract indicated a study of runtime beha
 or prediction for jobs executed by a web framework's own queue. It was excluded if *queue* denoted
 a customer queue, if it was an applied system-development paper, or if it benchmarked frameworks
 only as HTTP request processors. Screening was title-level on the returned pages; no title met the
-inclusion criterion, so full-text screening had nothing to select. The related-work discussion
-therefore relies on adjacent domains, and the gap this paper addresses is narrow: no prior study
-measures runtime prediction for jobs executed by a web framework's queue, and none prices the
-prediction call against the scheduling gain it produces.
+inclusion criterion, so full-text screening had nothing to select. Backward snowballing over the
+reference lists of [1,5,8,17] covered 117 works; nine mentioned queues, scheduling or PHP framework
+performance, and none studied runtime prediction or scheduling for jobs executed by a web
+framework's own queue. The related-work discussion therefore relies on adjacent domains, and the
+gap this paper addresses is narrow: no prior study measures runtime prediction for jobs executed by
+a web framework's queue, and none prices the prediction call against the scheduling gain it
+produces.
 
 # 4. Research Questions
 
@@ -512,7 +515,9 @@ conflate: jobs, executions, completions and the two kinds of claim-level event.
 
 Every dispatched job executed exactly once and produced an end record, so no work was lost. The
 driver nevertheless logged {{DEADLOCK_EVENTS}} deadlock aborts and {{MAXATTEMPTS}}
-`MaxAttemptsExceeded` events, which is {{MAXATTEMPTS_RATE}}% of jobs. Those two numbers have
+`MaxAttemptsExceeded` events. The {{MAXATTEMPTS}} failures correspond to {{MAXATTEMPTS_RATE}}% of
+the {{N_JOBS}} dispatched jobs; the {{DEADLOCK_EVENTS}} deadlock aborts are claim-level events and
+are not added to that figure. Those two numbers have
 different denominators and must not be added: the events are claim-level aborts, while the failures
 are rows that were re-offered after `retry_after` and rejected at claim time, before `handle()` ran.
 That is why the execution count equals the job count: a rejected claim never produces a start
@@ -660,5 +665,4 @@ review and editing. Both authors read and approved the final manuscript.
 14. Q. Hu, P. Sun, S. Yan, Y. Wen, and T. Zhang, "Characterization and prediction of deep learning workloads in large-scale GPU datacenters," in *Proc. SC*, 2021, doi: 10.1145/3458817.3476223.
 15. J. Rahman and P. Lama, "Predicting the End-to-End Tail Latency of Containerized Microservices in the Cloud," in *Proc. IEEE IC2E*, 2019, doi: 10.1109/ic2e.2019.00034.
 16. Laravel Framework 13.x, `src/Illuminate/Queue/Queue.php`, `DatabaseQueue.php`, `RedisQueue.php`, accessed 9 December 2026.
-17. M. S. Yudha, A. N. Meizahra, F. Asady, L. V. Yovita, and T. A. Wibowo, "A Comparative Performance Benchmarking of Laravel, Django, NestJS, and Spring Boot Through Throughput, Latency, and a CPU Utilization-Based Energy Proxy," in *Proc. ICITCOM*, 2026, doi: 10.1109/icitcom70739.2026.11714416.
-18. F. Pedregosa et al., "Scikit-learn: Machine Learning in Python," *Journal of Machine Learning Research*, vol. 12, pp. 2825–2830, 2011, software version 1.9.1.
+17. M. S. Yudha, A. N. Meizahra, F. Asady, L. V. Yovita, and T. A. Wibowo, "A Comparative Performance Benchmarking of Laravel, Django, NestJS, and Spring Boot Through Throughput, Latency, and a CPU Utilization-Based Energy Proxy," in *Proc. ICITCOM*, 2026, doi: 10.1109/icitcom70739.2026.11714416.18. F. Pedregosa et al., "Scikit-learn: Machine Learning in Python," *Journal of Machine Learning Research*, vol. 12, pp. 2825–2830, 2011, software version 1.9.1.

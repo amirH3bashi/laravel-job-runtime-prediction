@@ -14,11 +14,12 @@ import sys
 
 import pandas as pd
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
-DATA = ROOT / "data"
-RES = ROOT / "results"
-TEMPLATE = ROOT.parent / "paper" / "paper.md"
-OUT = ROOT.parent / "paper" / "paper_filled.md"
+from paths import ROOT
+from paths import DATA
+from paths import PAPER
+from paths import RESULTS as RES
+TEMPLATE = PAPER / "paper.md"
+OUT = PAPER / "paper_filled.md"
 
 
 def md_table(rows: list[list[str]], header: list[str]) -> str:
@@ -45,6 +46,8 @@ def main() -> None:
     rev = json.loads((RES / "revision_analyses.json").read_text(encoding="utf-8"))
     rev2 = json.loads((RES / "revision2.json").read_text(encoding="utf-8"))
     live_path = ROOT / "vps" / "live_results.json"
+    if not live_path.exists():
+        live_path = RES / "live_results.json"
     live = json.loads(live_path.read_text(encoding="utf-8")) if live_path.exists() else None
     net = json.loads((RES / "network_cost.json").read_text(encoding="utf-8"))
     sweep = pd.read_csv(RES / "scheduling_sweep.csv")
@@ -290,7 +293,7 @@ def main() -> None:
     OUT.write_text(text, encoding="utf-8")
 
     # number tables after substitution, so token-rendered tables are counted too
-    sys.path.insert(0, str(ROOT.parent / "paper"))
+    sys.path.insert(0, str(PAPER))
     from add_table_captions import add_captions
 
     tables = add_captions(OUT)

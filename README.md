@@ -47,30 +47,37 @@ cp .env.example .env
 php artisan key:generate
 php artisan migrate
 
-# 2. stub third-party dependency
-php -S 127.0.0.1:8099 ../worker-harness/stub_api.php
+# 2. stub third-party dependency (separate terminal, from the repository root)
+php -S 127.0.0.1:8099 worker-harness/stub_api.php
 
-# 3. measurement sweep (36 batches, randomised)
-powershell -File ../worker-harness/run_all.ps1 -Jobs 250 -Reps 3
+# 3. measurement sweep: 36 batches, randomised (repository root)
+powershell -File worker-harness/run_all.ps1 -Jobs 250 -Reps 3
 
-# 4. analysis and figures
-pip install -r ../model/requirements.txt
-python ../analysis/scripts/build_dataset.py
-python ../analysis/scripts/train_eval.py
-python ../analysis/scripts/simulate.py
-python ../analysis/scripts/measure_inference_overhead.py
-python ../analysis/scripts/network_cost.py
-python ../analysis/scripts/revision_analyses.py
-python ../analysis/scripts/revision2.py
-python ../analysis/scripts/figures.py
-python ../analysis/scripts/fill_paper.py
+# 4. analysis, in order
+pip install -r model/requirements.txt
+python analysis/scripts/build_dataset.py
+python analysis/scripts/train_eval.py
+python analysis/scripts/simulate.py
+python analysis/scripts/measure_inference_overhead.py
+python analysis/scripts/network_cost.py
+python analysis/scripts/revision_analyses.py
+python analysis/scripts/revision2.py
+python analysis/scripts/failures.py
+python analysis/scripts/figures.py
+
+# 5. numbers into the manuscript, then render
+python analysis/scripts/fill_paper.py
+cd paper && python build_paper.py
 ```
 
-Rebuild the manuscript:
+`fill_paper.py` reads the manuscript template, substitutes every measured number, numbers the
+tables, and reports any token it could not fill. Rendering needs `python-docx`; the PDF export uses
+the installed Word instance on Windows, so another platform can rebuild the `.docx` but not the
+`.pdf`.
 
-```bash
-cd paper && python build_paper.py     # requires python-docx and Word for the PDF export
-```
+Scripts resolve `data/`, `results/tables/`, `analysis/figures/` and `paper/` relative to the
+repository root, so no absolute path needs editing. The end-to-end pipeline in this repository was
+run after the last commit that touched the data.
 
 ## Data
 
@@ -93,7 +100,9 @@ dispatch and the measured outcomes. `runs.csv` aggregates it per batch.
 
 ## Citation
 
-See `CITATION.cff`. If you use the artifact, please cite the paper and the repository.
+See `CITATION.cff`. If you use the artifact, please cite the paper and the repository. A Zenodo
+deposit with a DOI will be created for the tagged release (`v1.0.0`) on acceptance; until then the
+repository is the citable copy.
 
 ## License
 

@@ -11,7 +11,9 @@ param(
   [int[]]$WorkerLevels = @(1, 2, 4, 6),
   [string[]]$Profiles = @('uniform', 'mixed', 'skewed'),
   [int]$Reps = 3,
-  [string]$Script = 'E:\Personal\article\experiments\harness\run_batch.ps1'
+  [string]$AppDir = '',
+  [string]$Db = 'queuebench',
+  [string]$Script = (Join-Path $PSScriptRoot 'run_batch.ps1')
 )
 
 $ErrorActionPreference = 'Stop'
@@ -33,7 +35,10 @@ foreach ($b in $plan) {
   $run = "w{0}-{1}-r{2}" -f $b.Workers, $b.Profile, $b.Rep
   Write-Host ("[{0}/{1}] {2}" -f $i, $plan.Count, $run)
   $seed = ($b.Workers * 100) + ($b.Rep * 7) + [int]$b.Profile.Length
-  & powershell -ExecutionPolicy Bypass -File $Script -Run $run -Workers $b.Workers -Jobs $Jobs -Profile $b.Profile -Seed $seed
+  $extra = @{}
+  if ($AppDir) { $extra['AppDir'] = $AppDir }
+  if ($Db) { $extra['Db'] = $Db }
+  & powershell -ExecutionPolicy Bypass -File $Script -Run $run -Workers $b.Workers -Jobs $Jobs -Profile $b.Profile -Seed $seed @extra
 }
 
 $mins = ((Get-Date) - $t0).TotalMinutes

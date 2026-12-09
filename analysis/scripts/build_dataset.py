@@ -16,9 +16,9 @@ import pathlib
 
 import pandas as pd
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
-TRACES = ROOT / "app" / "storage" / "app" / "bench" / "traces.jsonl"
-OUT = ROOT / "data"
+from paths import ROOT
+from paths import TRACES
+from paths import DATA as OUT
 
 
 def load_events() -> pd.DataFrame:

@@ -22,11 +22,11 @@ import pathlib
 import numpy as np
 import pandas as pd
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
-DATA = ROOT / "data"
-RES = ROOT / "results"
-OUT = ROOT / "results"
-OUT.mkdir(exist_ok=True)
+from paths import ROOT
+from paths import DATA
+from paths import RESULTS as RES
+from paths import RESULTS as OUT
+OUT.mkdir(parents=True, exist_ok=True)
 
 
 def simulate(arrivals, runtimes, preds, workers, policy):

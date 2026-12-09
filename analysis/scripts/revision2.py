@@ -16,12 +16,12 @@ from collections import Counter
 
 import pandas as pd
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
-RES = ROOT / "results"
-DATA = ROOT / "data"
+from paths import ROOT
+from paths import RESULTS as RES
+from paths import DATA
 
-TRACES = ROOT / "app" / "storage" / "app" / "bench" / "traces.jsonl"
-LOG = ROOT / "app" / "storage" / "logs" / "laravel.log"
+from paths import TRACES
+from paths import LARAVEL_LOG as LOG
 
 
 def breakeven_table() -> list[dict]:

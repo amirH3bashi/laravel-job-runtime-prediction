@@ -22,10 +22,10 @@ import pandas as pd
 from sklearn.ensemble import GradientBoostingRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
-DATA = ROOT / "data"
-OUT = ROOT / "results"
-OUT.mkdir(exist_ok=True)
+from paths import ROOT
+from paths import DATA
+from paths import RESULTS as OUT
+OUT.mkdir(parents=True, exist_ok=True)
 
 FEATURES = ["knob_log", "blob", "payload", "depth", "workers", "hist_mean_ms", "hist_count"]
 FAMILIES = ["cpu", "db", "io", "api"]

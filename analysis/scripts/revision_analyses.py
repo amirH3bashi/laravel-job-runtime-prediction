@@ -17,9 +17,9 @@ import pandas as pd
 from sklearn.ensemble import GradientBoostingRegressor
 from sklearn.metrics import mean_absolute_error
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
-DATA = ROOT / "data"
-RES = ROOT / "results"
+from paths import ROOT
+from paths import DATA
+from paths import RESULTS as RES
 
 BASE_FEATURES = ["blob", "payload", "depth", "workers", "hist_mean_ms", "hist_count"]
 WITH_KNOB = ["knob_log"] + BASE_FEATURES
