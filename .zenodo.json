@@ -1,0 +1,36 @@
+{
+  "title": "Artifact for 'Predicting Job Runtime in Laravel Queues: Accuracy, Scheduling Benefits, and Inference Overhead'",
+  "description": "<p>Measurement harness, raw traces, trained model, analysis scripts and manuscript source for an empirical study of runtime prediction and prediction-driven scheduling in Laravel queues.</p><p>The repository contains a Laravel 13 application with four workload families (CPU, database, I/O and HTTP-bound), a deterministic workload generator, worker harnesses for Windows and Linux, 9,000 measured jobs with per-job timing traces, a gradient-boosted runtime predictor with an HTTP inference endpoint, and every script that produces the tables and figures in the paper.</p><p>Code: MIT. Text and figures: CC BY 4.0.</p>",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "language": "eng",
+  "keywords": [
+    "Laravel",
+    "PHP",
+    "job queue",
+    "runtime prediction",
+    "scheduling",
+    "empirical software engineering",
+    "machine learning inference",
+    "reproducibility"
+  ],
+  "creators": [
+    {
+      "name": "Bagheri Sheshtamad, Amirhosein",
+      "affiliation": "Department of Computer Engineering and Information Technology, Imam Reza International University, Mashhad, Iran"
+    },
+    {
+      "name": "Zahedi, Ali",
+      "affiliation": "Department of Computer Engineering and Information Technology, Imam Reza International University, Mashhad, Iran"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Najafi Fadafan, Mojtaba",
+      "type": "Supervisor",
+      "affiliation": "Department of Computer Engineering and Information Technology, Imam Reza International University, Mashhad, Iran"
+    }
+  ],
+  "notes": "This artifact accompanies the manuscript of the same title. A version DOI is minted for each tagged release; the concept DOI covers all versions."
+}
