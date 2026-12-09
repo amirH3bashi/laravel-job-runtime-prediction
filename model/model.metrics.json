@@ -1,0 +1,29 @@
+{
+  "train_rows": 6250,
+  "test_rows": 2750,
+  "train_runs": 25,
+  "test_runs": 11,
+  "mae_ms": 19.188905224119523,
+  "rmse_ms": 43.8917130875721,
+  "mape_pct": 114.29970625568583,
+  "feature_importance": {
+    "knob_log": 0.075,
+    "blob": 0.0002,
+    "payload": 0.0009,
+    "depth": 0.0444,
+    "workers": 0.2827,
+    "hist_mean_ms": 0.4994,
+    "hist_count": 0.0438,
+    "fam_cpu": 0.0006,
+    "fam_db": 0.0002,
+    "fam_io": 0.0007,
+    "fam_api": 0.0522
+  },
+  "family_medians": {
+    "api": 147.03798294067383,
+    "cpu": 8.246898651123047,
+    "db": 5.931496620178223,
+    "io": 6.746053695678711
+  },
+  "global_median": 8.032441139221191
+}

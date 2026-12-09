@@ -1,0 +1,132 @@
+{
+  "breakeven_table": [
+    {
+      "profile": "uniform",
+      "n": 250,
+      "workers": 6,
+      "mean_ms": 49.0,
+      "fifo_p95_ms": 3486.0,
+      "gain_pct": 11.8,
+      "predicted_delta_ms": 10.4,
+      "measured_delta_ms": 10.2,
+      "error_pct": 1.2
+    },
+    {
+      "profile": "mixed",
+      "n": 250,
+      "workers": 6,
+      "mean_ms": 63.1,
+      "fifo_p95_ms": 3756.0,
+      "gain_pct": 15.1,
+      "predicted_delta_ms": 14.3,
+      "measured_delta_ms": 14.4,
+      "error_pct": -0.6
+    },
+    {
+      "profile": "skewed",
+      "n": 250,
+      "workers": 6,
+      "mean_ms": 34.0,
+      "fifo_p95_ms": 2301.0,
+      "gain_pct": 15.5,
+      "predicted_delta_ms": 9.0,
+      "measured_delta_ms": 9.2,
+      "error_pct": -2.1
+    }
+  ],
+  "lifecycle": {
+    "unique_jobs_dispatched": 9000,
+    "executions_started": 9000,
+    "jobs_executed_more_than_once": 0,
+    "max_executions_per_job": 1,
+    "jobs_completed": 9000,
+    "completion_rate_pct": 100.0,
+    "deadlock_events": 75,
+    "max_attempts_exceeded": 43,
+    "note": "MaxAttemptsExceeded is raised at claim time, before handle(), so those rows never produced a second start record"
+  },
+  "wan_table": [
+    {
+      "endpoint": "api.github.com",
+      "cold_n": 30,
+      "cold_median_ms": 584.32,
+      "cold_p95_ms": 2059.16,
+      "warm_n": 20,
+      "warm_median_ms": 138.28,
+      "warm_p95_ms": 425.37
+    },
+    {
+      "endpoint": "www.google.com",
+      "cold_n": 30,
+      "cold_median_ms": 616.71,
+      "cold_p95_ms": 1564.15,
+      "warm_n": 20,
+      "warm_median_ms": 148.0,
+      "warm_p95_ms": 310.9
+    },
+    {
+      "endpoint": "1.1.1.1",
+      "cold_n": 30,
+      "cold_median_ms": 557.4,
+      "cold_p95_ms": 1772.48,
+      "warm_n": 20,
+      "warm_median_ms": 145.52,
+      "warm_p95_ms": 594.38
+    },
+    {
+      "endpoint": "example.com",
+      "cold_n": 30,
+      "cold_median_ms": 458.21,
+      "cold_p95_ms": 857.99,
+      "warm_n": 20,
+      "warm_median_ms": 150.54,
+      "warm_p95_ms": 557.8
+    }
+  ],
+  "robustness_sizes": {
+    "drift": [
+      {
+        "held_out": "mixed",
+        "train_n": 6000,
+        "test_n": 3000
+      },
+      {
+        "held_out": "skewed",
+        "train_n": 6000,
+        "test_n": 3000
+      },
+      {
+        "held_out": "uniform",
+        "train_n": 6000,
+        "test_n": 3000
+      }
+    ],
+    "unseen": [
+      {
+        "held_out": "api",
+        "train_n": 6696,
+        "test_n": 2304,
+        "fallback_test_n": 715
+      },
+      {
+        "held_out": "cpu",
+        "train_n": 6784,
+        "test_n": 2216,
+        "fallback_test_n": 670
+      },
+      {
+        "held_out": "db",
+        "train_n": 6747,
+        "test_n": 2253,
+        "fallback_test_n": 685
+      },
+      {
+        "held_out": "io",
+        "train_n": 6773,
+        "test_n": 2227,
+        "fallback_test_n": 680
+      }
+    ],
+    "total": 9000
+  }
+}

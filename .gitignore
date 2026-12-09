@@ -1,0 +1,30 @@
+# PHP / Laravel
+/laravel-app/vendor/
+/laravel-app/node_modules/
+/laravel-app/.env
+/laravel-app/storage/logs/*
+/laravel-app/storage/framework/cache/*
+/laravel-app/storage/framework/sessions/*
+/laravel-app/storage/framework/views/*
+/laravel-app/storage/app/bench/
+/laravel-app/bootstrap/cache/*.php
+/laravel-app/public/build/
+/laravel-app/public/hot
+*.sqlite
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary
+*.log
+!results/tables/*.json

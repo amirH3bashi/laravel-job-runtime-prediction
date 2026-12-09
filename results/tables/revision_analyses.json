@@ -1,0 +1,73 @@
+{
+  "ablation": {
+    "with_knob_mae": 19.188905224119523,
+    "without_knob_mae": 21.64710348451101,
+    "relative_increase_pct": 12.810518534958687,
+    "note": "knob is a public property of the job and therefore present in the serialised payload"
+  },
+  "unseen_family_fallback": {
+    "cpu": {
+      "n": 670,
+      "model_mae": 9.976482774447966,
+      "global_median_mae": 6.771129636622187,
+      "nearest_family_median_mae": 7.16377087493441,
+      "nearest_family": "db"
+    },
+    "db": {
+      "n": 685,
+      "model_mae": 19.725686571201564,
+      "global_median_mae": 4.088787266807834,
+      "nearest_family_median_mae": 3.555110945318737,
+      "nearest_family": "io"
+    },
+    "io": {
+      "n": 680,
+      "model_mae": 21.21919062541022,
+      "global_median_mae": 1.4702719800612505,
+      "nearest_family_median_mae": 1.047436980640187,
+      "nearest_family": "db"
+    },
+    "api": {
+      "n": 715,
+      "model_mae": 139.10527521916507,
+      "global_median_mae": 135.28285876854315,
+      "nearest_family_median_mae": 135.07080078125,
+      "nearest_family": "cpu"
+    }
+  },
+  "conformal": {
+    "calibration_runs": 5,
+    "q90_absolute_residual_ms": 25.24420575350518,
+    "coverage_pct": 78.76363636363637,
+    "mean_interval_width_ms": 50.48841150701036
+  },
+  "bootstrap": {
+    "mae_model_ci95": [
+      17.79080682992728,
+      20.651399583838867
+    ],
+    "mae_advantage_over_family_median_ci95": [
+      -8.75798191321293,
+      -5.232146797660745
+    ],
+    "note": "paired bootstrap over held-out jobs, 2000 resamples"
+  },
+  "ranking": {
+    "spearman_mean": 0.8053783707538507,
+    "spearman_min": 0.6551712751165012,
+    "pairwise_accuracy_mean_pct": 81.16850250631174,
+    "batches": 11,
+    "note": "computed per held-out batch, then averaged; pairwise counts only pairs with different true runtimes"
+  },
+  "failures": {
+    "jobs_dispatched": 9000,
+    "jobs_completed": 9000,
+    "jobs_without_completion": 0,
+    "loss_rate_pct": 0.0,
+    "deadlock_events_logged": 75,
+    "deadlock_event_rate_pct": 0.833,
+    "max_attempts_exceeded": 43,
+    "max_attempts_rate_pct": 0.478,
+    "note": "events and jobs are different denominators; a job may log several deadlocks before failing"
+  }
+}

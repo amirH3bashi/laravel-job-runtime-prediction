@@ -1,0 +1,7 @@
+{
+  "job_executions": 9000,
+  "deadlock_errors": 75,
+  "max_attempts_exceeded": 43,
+  "lock_wait_timeouts": 0,
+  "deadlock_rate_pct": 0.833
+}

@@ -1,0 +1,13 @@
+﻿profile  cv     policy  p95_completion_ms  improvement_pct
+uniform 1.8       fifo             3486.4              0.0
+uniform 1.8 sjf_oracle             3035.4             12.9
+  mixed 2.0       fifo             3755.6              0.0
+  mixed 2.0 sjf_oracle             3134.3             16.5
+ skewed 2.2       fifo             2301.3              0.0
+ skewed 2.2 sjf_oracle             1928.1             16.2
+
+break-even:
+profile   cv  mean_ms  delta_at_zero_gain_ms  gain_at_delta0_pct
+uniform 1.78    49.04                   10.0               12.94
+  mixed 1.95    63.11                   10.0               16.54
+ skewed 2.16    34.00                   10.0               16.22

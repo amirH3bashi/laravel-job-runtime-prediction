@@ -1,0 +1,26 @@
+[
+  {
+    "profile": "uniform",
+    "cv": 1.783047132836,
+    "mean_ms": 49.04399355252584,
+    "delta_at_zero_gain_ms": 5.0,
+    "delta_interpolated_ms": 10.24,
+    "gain_at_delta0_pct": 11.765856901706787
+  },
+  {
+    "profile": "mixed",
+    "cv": 1.9535383029401017,
+    "mean_ms": 63.111087481180824,
+    "delta_at_zero_gain_ms": 10.0,
+    "delta_interpolated_ms": 14.38,
+    "gain_at_delta0_pct": 15.067997688546738
+  },
+  {
+    "profile": "skewed",
+    "cv": 2.1624316505966044,
+    "mean_ms": 34.0035928885142,
+    "delta_at_zero_gain_ms": 5.0,
+    "delta_interpolated_ms": 9.22,
+    "gain_at_delta0_pct": 15.524300901750133
+  }
+]

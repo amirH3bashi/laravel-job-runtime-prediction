@@ -1,0 +1,10 @@
+{
+  "n": 399,
+  "mean_ms": 3.4858451128689594,
+  "median_ms": 2.006700000492856,
+  "p95_ms": 17.599600003450178,
+  "p99_ms": 26.879099998041056,
+  "min_ms": 1.6574999972363003,
+  "max_ms": 36.88129999500234,
+  "note": "loopback only; WAN latency modelled separately as an additive sweep"
+}

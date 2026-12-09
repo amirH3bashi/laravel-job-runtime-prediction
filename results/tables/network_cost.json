@@ -1,0 +1,106 @@
+{
+  "loopback": {
+    "n": 399,
+    "median_ms": 2.01,
+    "p95_ms": 17.18,
+    "p99_ms": 26.8,
+    "min_ms": 1.66,
+    "max_ms": 36.88,
+    "mean_ms": 3.49
+  },
+  "wide_area_per_target": {
+    "api.github.com": {
+      "n": 30,
+      "median_ms": 584.32,
+      "p95_ms": 2059.16,
+      "p99_ms": 2851.7,
+      "min_ms": 305.89,
+      "max_ms": 6209.99,
+      "mean_ms": 956.4
+    },
+    "www.google.com": {
+      "n": 30,
+      "median_ms": 616.71,
+      "p95_ms": 1564.15,
+      "p99_ms": 1584.36,
+      "min_ms": 304.68,
+      "max_ms": 1922.74,
+      "mean_ms": 751.88
+    },
+    "1.1.1.1": {
+      "n": 30,
+      "median_ms": 557.4,
+      "p95_ms": 1772.48,
+      "p99_ms": 2977.5,
+      "min_ms": 275.8,
+      "max_ms": 3508.31,
+      "mean_ms": 763.1
+    },
+    "example.com": {
+      "n": 30,
+      "median_ms": 458.21,
+      "p95_ms": 857.99,
+      "p99_ms": 1146.67,
+      "min_ms": 263.3,
+      "max_ms": 1813.19,
+      "mean_ms": 521.87
+    }
+  },
+  "wide_area_pooled": {
+    "n": 120,
+    "median_ms": 528.37,
+    "p95_ms": 1813.19,
+    "p99_ms": 2977.5,
+    "min_ms": 263.3,
+    "max_ms": 6209.99,
+    "mean_ms": 748.31
+  },
+  "wide_area_keepalive_pooled": {
+    "n": 80,
+    "median_ms": 143.07,
+    "p95_ms": 521.11,
+    "p99_ms": 728.78,
+    "min_ms": 0.4,
+    "max_ms": 814.98,
+    "mean_ms": 210.99
+  },
+  "wide_area_keepalive_per_target": {
+    "api.github.com": {
+      "n": 20,
+      "median_ms": 138.28,
+      "p95_ms": 425.37,
+      "p99_ms": 425.37,
+      "min_ms": 125.84,
+      "max_ms": 521.11,
+      "mean_ms": 191.53
+    },
+    "www.google.com": {
+      "n": 20,
+      "median_ms": 148.0,
+      "p95_ms": 310.9,
+      "p99_ms": 310.9,
+      "min_ms": 116.72,
+      "max_ms": 419.15,
+      "mean_ms": 172.82
+    },
+    "1.1.1.1": {
+      "n": 20,
+      "median_ms": 145.52,
+      "p95_ms": 594.38,
+      "p99_ms": 594.38,
+      "min_ms": 113.75,
+      "max_ms": 814.98,
+      "mean_ms": 263.98
+    },
+    "example.com": {
+      "n": 20,
+      "median_ms": 150.54,
+      "p95_ms": 557.8,
+      "p99_ms": 557.8,
+      "min_ms": 0.4,
+      "max_ms": 728.78,
+      "mean_ms": 215.65
+    }
+  },
+  "note": "cold numbers include DNS, TCP and TLS setup per request; keep-alive numbers reuse a warm connection and are the fairer network floor"
+}

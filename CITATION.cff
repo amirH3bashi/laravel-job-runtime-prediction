@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this artifact, please cite the accompanying paper."
+type: software
+title: "Predicting Job Runtime in Laravel Queues: Accuracy, Scheduling Benefits, and Inference Overhead"
+abstract: >
+  Measurement harness, traces, model training and analysis code for a study of runtime prediction
+  and prediction-driven scheduling in Laravel queues.
+authors:
+  - family-names: Bagheri Sheshtamad
+    given-names: Amirhosein
+    email: 402151018@imamreza.ac.ir
+    affiliation: "Department of Computer Engineering and Information Technology, Imam Reza International University, Mashhad, Iran"
+  - family-names: Zahedi
+    given-names: Ali
+    email: 402151051@imamreza.ac.ir
+    affiliation: "Department of Computer Engineering and Information Technology, Imam Reza International University, Mashhad, Iran"
+version: 1.0.0
+date-released: 2026-12-10
+url: "https://github.com/amirH3bashi/laravel-job-runtime-prediction"
+license: MIT
+keywords:
+  - Laravel
+  - job queue
+  - runtime prediction
+  - scheduling
+  - empirical software engineering
+  - machine learning inference
