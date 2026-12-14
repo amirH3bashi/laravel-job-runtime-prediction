@@ -103,6 +103,17 @@ dispatch and the measured outcomes. `runs.csv` aggregates it per batch.
 - Unseen job families are better served by a median fallback than by the model; this is reported in
   the paper rather than hidden.
 
+## Authors and contributors
+
+| Role | Name | GitHub |
+| --- | --- | --- |
+| Author | Amirhosein Bagheri Sheshtamad | [@amirH3bashi](https://github.com/amirH3bashi) |
+| Author | Ali Zahedi | [@AliZahedi82](https://github.com/AliZahedi82) |
+| Supervisor | Dr. Mojtaba Najafi Fadafan | — |
+
+Repository access is limited to the two authors; both have write permission and both are credited as
+co-authors of the artifact (`Co-authored-by` trailers in the commit history, and in `CITATION.cff`).
+
 ## Citation
 
 See `CITATION.cff`. If you use the artifact, please cite the paper and the archived release:
