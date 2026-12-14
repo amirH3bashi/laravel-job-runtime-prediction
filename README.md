@@ -7,7 +7,8 @@ and Inference Overhead"** by Amirhosein Bagheri Sheshtamad and Ali Zahedi (Imam 
 University, Mashhad, Iran).
 
 Archived on Zenodo under the concept DOI `10.5281/zenodo.25025711` (always the latest version).
-Version DOIs: `v1.0.1` → `10.5281/zenodo.25025908`, `v1.0.0` → `10.5281/zenodo.25025712`.
+Version DOIs: `v1.0.3` → `10.5281/zenodo.25206695`, `v1.0.1` → `10.5281/zenodo.25025908`,
+`v1.0.0` → `10.5281/zenodo.25025712`.
 
 The study asks whether a runtime predictor can change a Laravel queue's scheduling decision for the
 better, and what the prediction may cost. It measures 9,000 jobs in a controlled deployment, prices
@@ -120,12 +121,13 @@ See `CITATION.cff`. If you use the artifact, please cite the paper and the archi
 
 ```
 Bagheri Sheshtamad, A., & Zahedi, A. (2026). Artifact for "Predicting Job Runtime in Laravel
-Queues: Accuracy, Scheduling Benefits, and Inference Overhead" (v1.0.1). Zenodo.
+Queues: Accuracy, Scheduling Benefits, and Inference Overhead" (v1.0.3). Zenodo.
 https://doi.org/10.5281/zenodo.25025711
 ```
 
 The concept DOI resolves to the latest version; cite the version DOI when the exact snapshot
-matters (`10.5281/zenodo.25025908` for `v1.0.1`, `10.5281/zenodo.25025712` for `v1.0.0`).
+matters (`10.5281/zenodo.25206695` for `v1.0.3`, `10.5281/zenodo.25025908` for `v1.0.1`,
+`10.5281/zenodo.25025712` for `v1.0.0`).
 
 ## License
 
